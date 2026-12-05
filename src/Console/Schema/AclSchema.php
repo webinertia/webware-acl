@@ -29,20 +29,28 @@ final class AclSchema
     public function dropTables(): array
     {
         return [
-            new DropTable(table: 'acl_rule')->ifExists(),
-            new DropTable(table: 'acl_role')->ifExists(),
+            new DropTable(
+                table: 'acl_rule',
+            )->ifExists(),
+            new DropTable(
+                table: 'acl_role',
+            )->ifExists(),
         ];
     }
 
     public function roleTable(): CreateTable
     {
-        $table = new CreateTable(table: 'acl_role')->ifNotExists();
+        $table = new CreateTable(
+            table: 'acl_role',
+        )->ifNotExists();
 
         $table->addColumn(
             new Integer(
                 name    : 'id',
                 nullable: false,
-            )->setOptions(options: ['unsigned' => true, 'autoincrement' => true]),
+            )->setOptions(
+                options: ['unsigned' => true, 'autoincrement' => true],
+            ),
         );
         $table->addColumn(new Varchar(
             name    : 'roleId',
@@ -54,33 +62,49 @@ final class AclSchema
                 name    : 'parentId',
                 nullable: true,
                 default : null,
-            )->setOptions(options: [
-                'comment' => 'Array of parent roleId strings, e.g. ["Guest","Member"]',
-            ]),
+            )->setOptions(
+                options: [
+                    'comment' => 'Array of parent roleId strings, e.g. ["Guest","Member"]',
+                ],
+            ),
         );
-        $table->addConstraint(new PrimaryKey(columns: 'id'));
+        $table->addConstraint(new PrimaryKey(
+            columns: 'id',
+        ));
         $table->addConstraint(new UniqueKey(
             columns: 'roleId',
             name   : 'uq_role_id',
         ));
-        $table->setOptions(options: [
-            'engine'          => new Literal(literal: 'InnoDB'),
-            'default charset' => new Literal(literal: 'utf8mb4'),
-            'collate'         => new Literal(literal: 'utf8mb4_0900_ai_ci'),
-        ]);
+        $table->setOptions(
+            options: [
+                'engine'          => new Literal(
+                    literal: 'InnoDB',
+                ),
+                'default charset' => new Literal(
+                    literal: 'utf8mb4',
+                ),
+                'collate'         => new Literal(
+                    literal: 'utf8mb4_0900_ai_ci',
+                ),
+            ],
+        );
 
         return $table;
     }
 
     public function ruleTable(): CreateTable
     {
-        $table = new CreateTable(table: 'acl_rule')->ifNotExists();
+        $table = new CreateTable(
+            table: 'acl_rule',
+        )->ifNotExists();
 
         $table->addColumn(
             new Integer(
                 name    : 'id',
                 nullable: false,
-            )->setOptions(options: ['unsigned' => true, 'autoincrement' => true]),
+            )->setOptions(
+                options: ['unsigned' => true, 'autoincrement' => true],
+            ),
         );
         $table->addColumn(
             new Enum(
@@ -100,36 +124,52 @@ final class AclSchema
                 name    : 'resourceId',
                 length  : 255,
                 nullable: false,
-            )->setOptions(options: ['comment' => 'ACL resource string, e.g. "acl.manager.rule"']),
+            )->setOptions(
+                options: ['comment' => 'ACL resource string, e.g. "acl.manager.rule"'],
+            ),
         );
         $table->addColumn(
             new Json(
                 name    : 'assertions',
                 nullable: true,
                 default : null,
-            )->setOptions(options: [
-                'comment' => 'Array of assertion alias strings, null means no assertions',
-            ]),
+            )->setOptions(
+                options: [
+                    'comment' => 'Array of assertion alias strings, null means no assertions',
+                ],
+            ),
         );
         $table->addColumn(
             new Varchar(
                 name    : 'parentResourceId',
                 length  : 255,
                 nullable: true,
-            )->setOptions(options: [
-                'comment' => 'resourceId of the parent rule; null = explicit rule',
-            ]),
+            )->setOptions(
+                options: [
+                    'comment' => 'resourceId of the parent rule; null = explicit rule',
+                ],
+            ),
         );
-        $table->addConstraint(new PrimaryKey(columns: 'id'));
+        $table->addConstraint(new PrimaryKey(
+            columns: 'id',
+        ));
         $table->addConstraint(new UniqueKey(
             columns: ['roleId', 'resourceId'],
             name   : 'uq_rule',
         ));
-        $table->setOptions(options: [
-            'engine'          => new Literal(literal: 'InnoDB'),
-            'default charset' => new Literal(literal: 'utf8mb4'),
-            'collate'         => new Literal(literal: 'utf8mb4_0900_ai_ci'),
-        ]);
+        $table->setOptions(
+            options: [
+                'engine'          => new Literal(
+                    literal: 'InnoDB',
+                ),
+                'default charset' => new Literal(
+                    literal: 'utf8mb4',
+                ),
+                'collate'         => new Literal(
+                    literal: 'utf8mb4_0900_ai_ci',
+                ),
+            ],
+        );
 
         return $table;
     }

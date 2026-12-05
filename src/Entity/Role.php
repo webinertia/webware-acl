@@ -26,7 +26,11 @@ final class Role implements RoleInterface, RowPrototypeInterface
                         $value = json_decode($value, true);
                     }
                     $this->parentId = array_map(
-                        static fn($id) => is_string($id) ? new self(roleId: $id) : $id,
+                        static fn($id) => is_string($id)
+                            ? new self(
+                                roleId: $id,
+                            )
+                            : $id,
                         $value,
                     );
                 }
@@ -76,6 +80,8 @@ final class Role implements RoleInterface, RowPrototypeInterface
      */
     public function withRowData(array $withRowData): RoleInterface&RowPrototypeInterface
     {
-        return $this->populate(data: $withRowData);
+        return $this->populate(
+            data: $withRowData,
+        );
     }
 }

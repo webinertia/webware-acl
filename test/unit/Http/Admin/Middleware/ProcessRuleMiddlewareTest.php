@@ -86,10 +86,12 @@ final class ProcessRuleMiddlewareTest extends TestCase
 
         $request = $this->request(
             'DELETE',
-            $this->fakeFilter(values: [
-                'roleId'     => 'Admin',
-                'resourceId' => 'dashboard',
-            ]),
+            $this->fakeFilter(
+                values: [
+                    'roleId'     => 'Admin',
+                    'resourceId' => 'dashboard',
+                ],
+            ),
         );
         $handler = $this->capturingHandler();
 
@@ -119,7 +121,9 @@ final class ProcessRuleMiddlewareTest extends TestCase
 
         $request = $this->request(
             'PATCH',
-            $this->fakeFilter(values: ['roleId' => 'Admin', 'resourceId' => 'dashboard', 'type' => RuleType::Deny]),
+            $this->fakeFilter(
+                values: ['roleId' => 'Admin', 'resourceId' => 'dashboard', 'type' => RuleType::Deny],
+            ),
         );
         $handler = $this->capturingHandler();
 
@@ -149,7 +153,9 @@ final class ProcessRuleMiddlewareTest extends TestCase
 
         $request = $this->request(
             'PATCH',
-            $this->fakeFilter(values: ['roleId' => 'Admin', 'resourceId' => 'dashboard', 'type' => RuleType::Deny]),
+            $this->fakeFilter(
+                values: ['roleId' => 'Admin', 'resourceId' => 'dashboard', 'type' => RuleType::Deny],
+            ),
         );
         $handler = $this->capturingHandler();
 
@@ -199,12 +205,14 @@ final class ProcessRuleMiddlewareTest extends TestCase
 
         $request = $this->request(
             'POST',
-            $this->fakeFilter(values: [
-                'roleId'     => 'Admin',
-                'resourceId' => 'dashboard',
-                'type'       => RuleType::Allow,
-                'assertions' => null,
-            ]),
+            $this->fakeFilter(
+                values: [
+                    'roleId'     => 'Admin',
+                    'resourceId' => 'dashboard',
+                    'type'       => RuleType::Allow,
+                    'assertions' => null,
+                ],
+            ),
         );
         $handler = $this->capturingHandler();
 
@@ -230,12 +238,14 @@ final class ProcessRuleMiddlewareTest extends TestCase
 
         $request = $this->request(
             'POST',
-            $this->fakeFilter(values: [
-                'roleId'     => 'Admin',
-                'resourceId' => 'dashboard',
-                'type'       => RuleType::Allow,
-                'assertions' => null,
-            ]),
+            $this->fakeFilter(
+                values: [
+                    'roleId'     => 'Admin',
+                    'resourceId' => 'dashboard',
+                    'type'       => RuleType::Allow,
+                    'assertions' => null,
+                ],
+            ),
         );
         $handler = $this->capturingHandler();
 

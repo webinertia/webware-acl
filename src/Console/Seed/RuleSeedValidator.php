@@ -52,7 +52,12 @@ final readonly class RuleSeedValidator
 
             $previous = $seen[$ruleSeed->roleId][$resourceId] ?? null;
 
-            if (null !== $previous && ! $previous->equals(other: $ruleSeed)) {
+            if (
+                null !== $previous
+                && ! $previous->equals(
+                    other: $ruleSeed,
+                )
+            ) {
                 $violations[] = sprintf(
                     'Role "%s" and resource "%s" are claimed twice with different values.',
                     $ruleSeed->roleId,

@@ -35,7 +35,9 @@ final class RouteResourceTest extends TestCase
         $user     = $this->createStub(RoleInterface::class);
         $resource = new RouteResource(
             RouteResult::fromRoute($this->route('admin.users'), []),
-            $this->request(attributes: [UserInterface::class => $user]),
+            $this->request(
+                attributes: [UserInterface::class => $user],
+            ),
         );
 
         self::assertSame($user, $resource->getRole());
@@ -81,7 +83,9 @@ final class RouteResourceTest extends TestCase
     {
         $resource = new RouteResource(
             RouteResult::fromRoute($this->route('admin.users'), []),
-            $this->request(queryParams: ['ownerId' => '22']),
+            $this->request(
+                queryParams: ['ownerId' => '22'],
+            ),
         );
 
         self::assertSame(22, $resource->getOwnerId());
@@ -92,7 +96,9 @@ final class RouteResourceTest extends TestCase
     {
         $resource = new RouteResource(
             RouteResult::fromRoute($this->route('admin.users'), []),
-            $this->request(attributes: ['ownerId' => '33']),
+            $this->request(
+                attributes: ['ownerId' => '33'],
+            ),
         );
 
         self::assertSame(33, $resource->getOwnerId());

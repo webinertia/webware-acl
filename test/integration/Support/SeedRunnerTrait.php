@@ -46,7 +46,9 @@ trait SeedRunnerTrait
             collector     : new RuleSeedCollector([$provider], 'admin'),
             seeder        : new RuleSeeder(
                 adapter  : $adapter,
-                table    : new TableIdentifier(table: 'acl_rule'),
+                table    : new TableIdentifier(
+                    table: 'acl_rule',
+                ),
                 metadata : new Source($adapter),
                 validator: new RuleSeedValidator(),
             ),

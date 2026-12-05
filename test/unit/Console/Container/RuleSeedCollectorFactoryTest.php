@@ -26,7 +26,9 @@ final class RuleSeedCollectorFactoryTest extends TestCase
     #[Test]
     public function invokeCollectsNothingWhenNoProviderIsPublished(): void
     {
-        $collector = new RuleSeedCollectorFactory()($this->container(providers: null));
+        $collector = new RuleSeedCollectorFactory()($this->container(
+            providers: null,
+        ));
 
         self::assertSame([], $collector->collect());
     }
