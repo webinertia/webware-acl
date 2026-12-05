@@ -186,7 +186,9 @@ final class RuleSeederIntegrationTest extends TestCase
 
     protected function setUp(): void
     {
-        if (! getenv(name: 'TESTS_ADAPTER_MYSQL_HOSTNAME')) {
+        if (! getenv(
+            name: 'TESTS_ADAPTER_MYSQL_HOSTNAME',
+        )) {
             self::markTestSkipped('MySQL adapter is not configured.');
         }
 
@@ -208,7 +210,11 @@ final class RuleSeederIntegrationTest extends TestCase
             return;
         }
 
-        $this->execute(ddl: new DropTable(table: $this->table)->ifExists());
+        $this->execute(
+            ddl: new DropTable(
+                table: $this->table,
+            )->ifExists(),
+        );
     }
 
     /**
@@ -224,17 +230,29 @@ final class RuleSeederIntegrationTest extends TestCase
             AdapterInterface::class => [
                 'driver'     => Mysql\Pdo\Driver::class,
                 'connection' => [
-                    'host'     => (string) getenv(name: 'TESTS_ADAPTER_MYSQL_HOSTNAME'),
-                    'port'     => (string) getenv(name: 'TESTS_ADAPTER_MYSQL_PORT'),
-                    'username' => (string) getenv(name: 'TESTS_ADAPTER_MYSQL_USERNAME'),
-                    'password' => (string) getenv(name: 'TESTS_ADAPTER_MYSQL_PASSWORD'),
-                    'dbname'   => (string) getenv(name: 'TESTS_ADAPTER_MYSQL_DATABASE'),
+                    'host'     => (string) getenv(
+                        name: 'TESTS_ADAPTER_MYSQL_HOSTNAME',
+                    ),
+                    'port'     => (string) getenv(
+                        name: 'TESTS_ADAPTER_MYSQL_PORT',
+                    ),
+                    'username' => (string) getenv(
+                        name: 'TESTS_ADAPTER_MYSQL_USERNAME',
+                    ),
+                    'password' => (string) getenv(
+                        name: 'TESTS_ADAPTER_MYSQL_PASSWORD',
+                    ),
+                    'dbname'   => (string) getenv(
+                        name: 'TESTS_ADAPTER_MYSQL_DATABASE',
+                    ),
                 ],
             ],
             SchemaInterface::class  => [
                 'prefix'    => 'ww',
                 'separator' => '_',
-                'schema'    => (string) getenv(name: 'TESTS_ADAPTER_MYSQL_DATABASE'),
+                'schema'    => (string) getenv(
+                    name: 'TESTS_ADAPTER_MYSQL_DATABASE',
+                ),
             ],
         ]);
 
@@ -254,7 +272,9 @@ final class RuleSeederIntegrationTest extends TestCase
     {
         $table = $this->table->getTable();
 
-        foreach ($this->adapter->executeQuery(sql: "SELECT COUNT(*) AS total FROM {$table}") as $row) {
+        foreach ($this->adapter->executeQuery(
+            sql: "SELECT COUNT(*) AS total FROM {$table}",
+        ) as $row) {
             if (is_array($row)) {
                 return (int) $row['total'];
             }
@@ -265,12 +285,16 @@ final class RuleSeederIntegrationTest extends TestCase
 
     private function createRuleTable(): void
     {
-        $createTable = new CreateTable(table: $this->table);
+        $createTable = new CreateTable(
+            table: $this->table,
+        );
         $createTable->addColumn(
             new Integer(
                 name    : 'id',
                 nullable: false,
-            )->setOptions(options: ['unsigned' => true, 'autoincrement' => true]),
+            )->setOptions(
+                options: ['unsigned' => true, 'autoincrement' => true],
+            ),
         );
         $createTable->addColumn(new Varchar(
             name    : 'type',
@@ -297,13 +321,17 @@ final class RuleSeederIntegrationTest extends TestCase
             length  : 255,
             nullable: true,
         ));
-        $createTable->addConstraint(new PrimaryKey(columns: 'id'));
+        $createTable->addConstraint(new PrimaryKey(
+            columns: 'id',
+        ));
         $createTable->addConstraint(new UniqueKey(
             columns: ['roleId', 'resourceId'],
             name   : 'uq_rule',
         ));
 
-        $this->execute(ddl: $createTable);
+        $this->execute(
+            ddl: $createTable,
+        );
     }
 
     private function execute(CreateTable|DropTable $ddl): void

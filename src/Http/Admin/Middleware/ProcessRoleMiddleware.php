@@ -59,7 +59,9 @@ final readonly class ProcessRoleMiddleware implements MiddlewareInterface
             'roleId' => $request->getAttribute('roleId'),
         ])->value();
 
-        $result = $this->commandBus->handle(new DeleteRoleCommand(roleId: $values['roleId']));
+        $result = $this->commandBus->handle(new DeleteRoleCommand(
+            roleId: $values['roleId'],
+        ));
 
         return $handler->handle($request->withAttribute(CommandResult::class, $result));
     }

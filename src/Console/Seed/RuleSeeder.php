@@ -68,7 +68,9 @@ final readonly class RuleSeeder
     {
         return in_array(
             needle  : $this->table->getTable(),
-            haystack: $this->metadata->getTableNames(schema: $this->table->getSchema()),
+            haystack: $this->metadata->getTableNames(
+                schema: $this->table->getSchema(),
+            ),
             strict  : true,
         );
     }
@@ -93,11 +95,15 @@ final readonly class RuleSeeder
         );
 
         if ([] !== $violations) {
-            return new SeedResult(violations: $violations);
+            return new SeedResult(
+                violations: $violations,
+            );
         }
 
         if (! $this->ruleTableExists()) {
-            return new SeedResult(tableMissing: true);
+            return new SeedResult(
+                tableMissing: true,
+            );
         }
 
         $sql = new Sql($this->adapter);
@@ -109,7 +115,9 @@ final readonly class RuleSeeder
             );
         }
 
-        return new SeedResult(seeded: count($ruleSeeds));
+        return new SeedResult(
+            seeded: count($ruleSeeds),
+        );
     }
 
     /**
@@ -133,11 +141,15 @@ final readonly class RuleSeeder
         // pair is absent, then set the value columns unconditionally so a changed
         // seed replaces what is stored.
         $sql->prepareStatementForSqlObject(
-            new InsertIgnore(table: $this->table)->values($identity + $values),
+            new InsertIgnore(
+                table: $this->table,
+            )->values($identity + $values),
         )->execute();
 
         $sql->prepareStatementForSqlObject(
-            new Update(table: $this->table)->set($values)->where($identity),
+            new Update(
+                table: $this->table,
+            )->set($values)->where($identity),
         )->execute();
     }
 }

@@ -3,7 +3,7 @@ variant = "loose"
 [[issues]]
 file = "src/Acl.php"
 code = "impossible-null-type-comparison"
-message = "Impossible condition: variable `$name` (type `non-empty-string`) can never be non-`null`."
+message = "Impossible condition: variable `$name` (type `non-empty-string`) can never be `null`."
 count = 1
 
 [[issues]]

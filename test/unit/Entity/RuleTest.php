@@ -16,7 +16,12 @@ final class RuleTest extends TestCase
     #[Test]
     public function assertionsAreDeepCopiedWhenProvided(): void
     {
-        self::assertSame(['Ownership'], new Rule(assertions: ['Ownership'])->assertions);
+        self::assertSame(
+            ['Ownership'],
+            new Rule(
+                assertions: ['Ownership'],
+            )->assertions,
+        );
     }
 
     #[Test]
@@ -34,7 +39,12 @@ final class RuleTest extends TestCase
     #[Test]
     public function emptyAssertionsStayEmpty(): void
     {
-        self::assertSame([], new Rule(assertions: [])->assertions);
+        self::assertSame(
+            [],
+            new Rule(
+                assertions: [],
+            )->assertions,
+        );
     }
 
     #[Test]
@@ -87,7 +97,12 @@ final class RuleTest extends TestCase
     #[Test]
     public function ruleTypeInstanceIsPreserved(): void
     {
-        self::assertSame(RuleType::Deny, new Rule(type: RuleType::Deny)->type);
+        self::assertSame(
+            RuleType::Deny,
+            new Rule(
+                type: RuleType::Deny,
+            )->type,
+        );
     }
 
     #[Test]
