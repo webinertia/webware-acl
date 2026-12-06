@@ -234,6 +234,82 @@ final class OverviewMiddlewareTest extends TestCase
         self::assertSame(['POST'], $viewModel['unprotectedRoutes']['ruleless']);
     }
 
+    #[Test]
+    public function theViewModelReportsEveryRouteRuleRoleAndCount(): void
+    {
+        $acl = $this->createStub(AclInterface::class);
+        $acl->method('getRoles')->willReturn(['Admin' => [], 'Manager' => ['Admin']]);
+        $acl->method('hasResource')->willReturnMap([
+            ['free', false],
+            ['dashboard', true],
+            ['detail', true],
+        ]);
+
+        $ruleRepo = $this->createQueryBus($this->createAdapter([
+            [
+                [
+                    'type'             => 'Allow',
+                    'roleId'           => 'Admin',
+                    'resourceId'       => 'dashboard',
+                    'assertions'       => '["Ownership","Ownership"]',
+                    'parentResourceId' => null,
+                ],
+                [
+                    'type'             => 'Deny',
+                    'roleId'           => 'Manager',
+                    'resourceId'       => 'dashboard',
+                    'assertions'       => null,
+                    'parentResourceId' => null,
+                ],
+                [
+                    'type'             => 'Allow',
+                    'roleId'           => 'Admin',
+                    'resourceId'       => 'detail',
+                    'assertions'       => null,
+                    'parentResourceId' => 'dashboard',
+                ],
+            ],
+        ]));
+
+        $routeCollector = $this->createStub(RouteCollectorInterface::class);
+        $routeCollector
+            ->method('getRoutes')
+            ->willReturn([
+                new Route('/', $this->createStub(MiddlewareInterface::class), null, 'free'),
+                $this->route('dashboard', ['GET', 'POST']),
+                $this->route('detail', ['PUT']),
+            ]);
+
+        $handler = $this->capturingHandler();
+
+        new OverviewMiddleware($ruleRepo, $routeCollector, $this->assertionManager())->process(
+            new ServerRequest()->withAttribute(AclInterface::class, $acl),
+            $handler,
+        );
+
+        $viewModel = $handler->received?->getAttribute(OverviewMiddleware::class);
+
+        self::assertSame(['free' => ['GET']], $viewModel['unprotectedRoutes']);
+        self::assertSame(
+            [
+                'dashboard' => $this->expectedDashboardRoute(),
+                'detail'    => $this->expectedDetailRoute(),
+            ],
+            $viewModel['protectedRoutes'],
+        );
+        self::assertSame(
+            [
+                ['id' => 0, 'roleId' => 'Admin', 'parents' => []],
+                ['id' => 1, 'roleId' => 'Manager', 'parents' => [0]],
+            ],
+            $viewModel['roleTree'],
+        );
+        self::assertSame([0 => [1]], $viewModel['roleChildren']);
+        self::assertSame([0 => [], 1 => [0]], $viewModel['roleParents']);
+        self::assertSame(['all' => 3, 'unprotected' => 1, 'protected' => 2], $viewModel['routeFilters']);
+        self::assertCount(2, $viewModel['roles']);
+    }
+
     private function assertionManager(): AssertionManager
     {
         $manager = new AssertionManager(new ServiceManager());
@@ -257,6 +333,76 @@ final class OverviewMiddlewareTest extends TestCase
                 return new EmptyResponse();
             }
         };
+    }
+
+    /** @return array<string, mixed> */
+    private function expectedDashboardRoute(): array
+    {
+        return [
+            'methods'           => ['GET', 'POST'],
+            'derivedPrivileges' => ['read', 'create'],
+            'ruleCount'         => 2,
+            'roles'             => ['Admin', 'Manager'],
+            'hasAssertions'     => true,
+            'rules'             => [
+                [
+                    'id'             => 1,
+                    'roleId'         => 'Admin',
+                    'resourceId'     => 'dashboard',
+                    'privilege_id'   => '',
+                    'type'           => 'Allow',
+                    'assertions'     => ['Ownership'],
+                    'inherited'      => false,
+                    'inherited_from' => null,
+                ],
+                [
+                    'id'             => 2,
+                    'roleId'         => 'Manager',
+                    'resourceId'     => 'dashboard',
+                    'privilege_id'   => '',
+                    'type'           => 'Deny',
+                    'assertions'     => [],
+                    'inherited'      => false,
+                    'inherited_from' => null,
+                ],
+            ],
+            'resourcePk'        => 0,
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    private function expectedDetailRoute(): array
+    {
+        return [
+            'methods'           => ['PUT'],
+            'derivedPrivileges' => ['update'],
+            'ruleCount'         => 2,
+            'roles'             => ['Admin', 'Manager'],
+            'hasAssertions'     => true,
+            'rules'             => [
+                [
+                    'id'             => 1,
+                    'roleId'         => 'Admin',
+                    'resourceId'     => 'detail',
+                    'privilege_id'   => '',
+                    'type'           => 'Allow',
+                    'assertions'     => ['Ownership'],
+                    'inherited'      => true,
+                    'inherited_from' => 'dashboard',
+                ],
+                [
+                    'id'             => 2,
+                    'roleId'         => 'Manager',
+                    'resourceId'     => 'detail',
+                    'privilege_id'   => '',
+                    'type'           => 'Deny',
+                    'assertions'     => [],
+                    'inherited'      => true,
+                    'inherited_from' => 'dashboard',
+                ],
+            ],
+            'resourcePk'        => 0,
+        ];
     }
 
     private function route(string $name, array $methods): Route

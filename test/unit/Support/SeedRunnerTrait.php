@@ -49,7 +49,9 @@ trait SeedRunnerTrait
             collector     : new RuleSeedCollector($providers, 'admin'),
             seeder        : new RuleSeeder(
                 adapter  : $this->createStub(AdapterInterface::class),
-                table    : new TableIdentifier(table: 'acl_rule'),
+                table    : new TableIdentifier(
+                    table: 'acl_rule',
+                ),
                 metadata : $metadata,
                 validator: new RuleSeedValidator(),
             ),

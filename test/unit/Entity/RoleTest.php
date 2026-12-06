@@ -15,8 +15,12 @@ final class RoleTest extends TestCase
     #[Test]
     public function arrayParentIdOfRoleInstancesIsPreserved(): void
     {
-        $admin = new Role(roleId: 'Admin');
-        $role  = new Role(parentId: [$admin]);
+        $admin = new Role(
+            roleId: 'Admin',
+        );
+        $role = new Role(
+            parentId: [$admin],
+        );
 
         self::assertSame([$admin], $role->getParentId());
     }
@@ -24,7 +28,9 @@ final class RoleTest extends TestCase
     #[Test]
     public function arrayParentIdOfStringsIsMappedToRoleInstances(): void
     {
-        $role    = new Role(parentId: ['Admin', 'Manager']);
+        $role = new Role(
+            parentId: ['Admin', 'Manager'],
+        );
         $parents = $role->getParentId();
 
         self::assertIsArray($parents);
@@ -54,7 +60,11 @@ final class RoleTest extends TestCase
     #[Test]
     public function nullParentIdStaysNull(): void
     {
-        self::assertNull(new Role(parentId: null)->getParentId());
+        self::assertNull(
+            new Role(
+                parentId: null,
+            )->getParentId(),
+        );
     }
 
     #[Test]
@@ -71,7 +81,9 @@ final class RoleTest extends TestCase
     #[Test]
     public function stringParentIdIsDecodedAndMappedToRoleInstances(): void
     {
-        $role    = new Role(parentId: '["Admin","Manager"]');
+        $role = new Role(
+            parentId: '["Admin","Manager"]',
+        );
         $parents = $role->getParentId();
 
         self::assertIsArray($parents);

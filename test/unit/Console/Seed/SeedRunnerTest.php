@@ -41,7 +41,9 @@ final class SeedRunnerTest extends TestCase
     public function reportsAMissingTableWhenTheSetIsValid(): void
     {
         $result = $this->seedRunner(
-            providers : [$this->provider(resourceId: 'admin.acl')],
+            providers : [$this->provider(
+                resourceId: 'admin.acl',
+            )],
             routeNames: ['admin.acl'],
             tables    : [],
         )->run();
@@ -53,7 +55,9 @@ final class SeedRunnerTest extends TestCase
     #[Test]
     public function seedsNothingWhenNoProviderPublishesAnything(): void
     {
-        $result = $this->seedRunner(tables: ['acl_rule'])->run();
+        $result = $this->seedRunner(
+            tables: ['acl_rule'],
+        )->run();
 
         self::assertFalse($result->tableMissing);
         self::assertFalse($result->hasViolations());

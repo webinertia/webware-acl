@@ -74,7 +74,9 @@ final class ProcessRoleMiddlewareTest extends TestCase
                 ),
             );
 
-        $request = $this->request('DELETE', $this->fakeFilter(values: ['roleId' => 'Editor']));
+        $request = $this->request('DELETE', $this->fakeFilter(
+            values: ['roleId' => 'Editor'],
+        ));
         $handler = $this->capturingHandler();
 
         new ProcessRoleMiddleware($bus)->processDelete($request, $handler);
@@ -99,7 +101,9 @@ final class ProcessRoleMiddlewareTest extends TestCase
 
         $request = $this->request(
             'PATCH',
-            $this->fakeFilter(values: ['id' => 7, 'roleId' => 'Editor', 'parentId' => ['Admin']]),
+            $this->fakeFilter(
+                values: ['id' => 7, 'roleId' => 'Editor', 'parentId' => ['Admin']],
+            ),
         );
         $handler = $this->capturingHandler();
 
@@ -125,7 +129,9 @@ final class ProcessRoleMiddlewareTest extends TestCase
 
         $request = $this->request(
             'PATCH',
-            $this->fakeFilter(values: ['id' => 7, 'roleId' => 'Editor', 'parentId' => ['Admin']]),
+            $this->fakeFilter(
+                values: ['id' => 7, 'roleId' => 'Editor', 'parentId' => ['Admin']],
+            ),
         );
         $handler = $this->capturingHandler();
 
@@ -175,7 +181,9 @@ final class ProcessRoleMiddlewareTest extends TestCase
 
         $request = $this->request(
             'POST',
-            $this->fakeFilter(values: ['id' => null, 'roleId' => 'Guest', 'parentId' => null]),
+            $this->fakeFilter(
+                values: ['id' => null, 'roleId' => 'Guest', 'parentId' => null],
+            ),
         );
         $handler = $this->capturingHandler();
 
@@ -201,7 +209,9 @@ final class ProcessRoleMiddlewareTest extends TestCase
 
         $request = $this->request(
             'POST',
-            $this->fakeFilter(values: ['id' => null, 'roleId' => 'Guest', 'parentId' => null]),
+            $this->fakeFilter(
+                values: ['id' => null, 'roleId' => 'Guest', 'parentId' => null],
+            ),
         );
         $handler = $this->capturingHandler();
 

@@ -20,6 +20,8 @@ final readonly class SeedCommandFactory
      */
     public function __invoke(ContainerInterface $container): SeedCommand
     {
-        return new SeedCommand(runner: $container->get(SeedRunner::class));
+        return new SeedCommand(
+            runner: $container->get(SeedRunner::class),
+        );
     }
 }

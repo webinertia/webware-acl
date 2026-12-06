@@ -70,7 +70,9 @@ final class Rule implements RowPrototypeInterface, ResourceInterface, RoleInterf
      */
     public function withRowData(array $withRowData): static
     {
-        return $this->populate(data: $withRowData);
+        return $this->populate(
+            data: $withRowData,
+        );
     }
 
     /**
