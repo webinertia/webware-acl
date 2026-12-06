@@ -51,7 +51,9 @@ final class SeedFactoriesTest extends TestCase
                     RuleSeeder::class,
                     new RuleSeeder(
                         adapter  : $this->createStub(AdapterInterface::class),
-                        table    : new TableIdentifier(table: 'acl_rule'),
+                        table    : new TableIdentifier(
+                            table: 'acl_rule',
+                        ),
                         metadata : $this->createStub(MetadataInterface::class),
                         validator: new RuleSeedValidator(),
                     ),

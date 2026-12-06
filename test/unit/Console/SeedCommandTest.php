@@ -59,7 +59,9 @@ final class SeedCommandTest extends TestCase
     #[Test]
     public function reportsTheSeededCount(): void
     {
-        $tester = new CommandTester(new SeedCommand($this->seedRunner(tables: ['acl_rule'])));
+        $tester = new CommandTester(new SeedCommand($this->seedRunner(
+            tables: ['acl_rule'],
+        )));
         $tester->execute([]);
 
         self::assertSame(Command::SUCCESS, $tester->getStatusCode());

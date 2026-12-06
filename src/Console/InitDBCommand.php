@@ -126,7 +126,9 @@ final class InitDBCommand extends Command
     private function executeInsert(Sql $sql, string $table, array $row): void
     {
         $sql->prepareStatementForSqlObject(
-            new InsertIgnore(table: $table)->values($row),
+            new InsertIgnore(
+                table: $table,
+            )->values($row),
         )->execute();
     }
 }

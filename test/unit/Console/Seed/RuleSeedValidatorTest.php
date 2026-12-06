@@ -25,7 +25,9 @@ final class RuleSeedValidatorTest extends TestCase
     public function acceptsAnAnchorThatIsARoute(): void
     {
         $violations = $this->validator->violations(
-            ruleSeeds : [$this->seed(resourceId: 'admin.acl')],
+            ruleSeeds : [$this->seed(
+                resourceId: 'admin.acl',
+            )],
             routeNames: self::ROUTES,
         );
 
@@ -37,7 +39,9 @@ final class RuleSeedValidatorTest extends TestCase
     {
         $violations = $this->validator->violations(
             ruleSeeds : [
-                $this->seed(resourceId: 'user'),
+                $this->seed(
+                    resourceId: 'user',
+                ),
                 $this->seed(
                     resourceId      : 'user.session.read',
                     parentResourceId: 'user',
@@ -63,7 +67,9 @@ final class RuleSeedValidatorTest extends TestCase
     {
         $violations = $this->validator->violations(
             ruleSeeds : [
-                $this->seed(resourceId: 'user'),
+                $this->seed(
+                    resourceId: 'user',
+                ),
                 $this->seed(
                     resourceId      : 'user.session.read',
                     parentResourceId: 'user',
@@ -83,7 +89,9 @@ final class RuleSeedValidatorTest extends TestCase
     public function rejectsAnAnchorNothingHangsFrom(): void
     {
         $violations = $this->validator->violations(
-            ruleSeeds : [$this->seed(resourceId: 'user.hidden')],
+            ruleSeeds : [$this->seed(
+                resourceId: 'user.hidden',
+            )],
             routeNames: self::ROUTES,
         );
 
@@ -117,7 +125,9 @@ final class RuleSeedValidatorTest extends TestCase
     {
         $violations = $this->validator->violations(
             ruleSeeds : [
-                $this->seed(resourceId: 'user'),
+                $this->seed(
+                    resourceId: 'user',
+                ),
                 $this->seed(
                     resourceId      : 'user.manager.session.read',
                     parentResourceId: 'user',
@@ -174,7 +184,9 @@ final class RuleSeedValidatorTest extends TestCase
     {
         $violations = $this->validator->violations(
             ruleSeeds : [
-                $this->seed(resourceId: 'user'),
+                $this->seed(
+                    resourceId: 'user',
+                ),
                 $this->seed(
                     resourceId      : 'user.session.read',
                     parentResourceId: 'user',

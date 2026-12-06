@@ -32,7 +32,9 @@ final class RuleSeederTest extends TestCase
     #[Test]
     public function reportsAMissingTableWithoutSeeding(): void
     {
-        $result = $this->seeder(tables: [])->seed(
+        $result = $this->seeder(
+            tables: [],
+        )->seed(
             ruleSeeds : [$this->seed()],
             routeNames: self::ROUTES,
         );
@@ -45,14 +47,24 @@ final class RuleSeederTest extends TestCase
     #[Test]
     public function reportsWhetherTheTableIsPresent(): void
     {
-        self::assertTrue($this->seeder(tables: ['acl_rule'])->ruleTableExists());
-        self::assertFalse($this->seeder(tables: [])->ruleTableExists());
+        self::assertTrue(
+            $this->seeder(
+                tables: ['acl_rule'],
+            )->ruleTableExists(),
+        );
+        self::assertFalse(
+            $this->seeder(
+                tables: [],
+            )->ruleTableExists(),
+        );
     }
 
     #[Test]
     public function writesNothingWhenTheSetIsInvalid(): void
     {
-        $result = $this->seeder(tables: ['acl_rule'])->seed(
+        $result = $this->seeder(
+            tables: ['acl_rule'],
+        )->seed(
             ruleSeeds : [$this->seed(
                 resourceId      : 'user.manager.session.read',
                 parentResourceId: 'user',
@@ -85,7 +97,9 @@ final class RuleSeederTest extends TestCase
 
         return new RuleSeeder(
             adapter  : $this->createStub(AdapterInterface::class),
-            table    : new TableIdentifier(table: 'acl_rule'),
+            table    : new TableIdentifier(
+                table: 'acl_rule',
+            ),
             metadata : $metadata,
             validator: new RuleSeedValidator(),
         );

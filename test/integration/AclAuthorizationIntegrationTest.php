@@ -161,7 +161,9 @@ final class AclAuthorizationIntegrationTest extends TestCase
         $rolesGateway = $this->gateway(
             Schema::Roles->value,
             $adapter,
-            new RowPrototypeResultSet(rowPrototype: new RoleEntity()),
+            new RowPrototypeResultSet(
+                rowPrototype: new RoleEntity(),
+            ),
         );
 
         $allRules  = new FetchAllRulesHandler($rulesGateway);

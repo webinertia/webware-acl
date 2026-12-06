@@ -63,7 +63,13 @@ final class AclTest extends TestCase
             [false],
             [],
         ]);
-        $acl->addRole('Editor', new Role(roleId: 'Admin'), true);
+        $acl->addRole(
+            'Editor',
+            new Role(
+                roleId: 'Admin',
+            ),
+            true,
+        );
         self::assertSame(
             [
                 'Admin'  => [],
