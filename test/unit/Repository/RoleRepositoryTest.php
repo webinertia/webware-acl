@@ -70,6 +70,46 @@ final class RoleRepositoryTest extends TestCase
     }
 
     #[Test]
+    public function fetchAclRoleRegistryQueuesEveryChildOfAProcessedRole(): void
+    {
+        // Admin's children are visited in order, and the first one keeps an in-degree
+        // because it also has a second parent, so the scan must carry on to the next.
+        $repo = $this->createRoleRepository($this->createAdapter([
+            [
+                ['id' => 1, 'roleId' => 'Admin', 'parentId' => null],
+                ['id' => 2, 'roleId' => 'Editor', 'parentId' => '["Admin","Other"]'],
+                ['id' => 3, 'roleId' => 'Manager', 'parentId' => '["Admin"]'],
+                ['id' => 4, 'roleId' => 'Other', 'parentId' => null],
+            ],
+        ]));
+
+        $roles = $repo->fetchAclRoleRegistry()->getRoles();
+
+        self::assertArrayHasKey('Admin', $roles);
+        self::assertArrayHasKey('Editor', $roles);
+        self::assertArrayHasKey('Manager', $roles);
+        self::assertArrayHasKey('Other', $roles);
+    }
+
+    #[Test]
+    public function fetchAclRoleRegistrySeedsEveryRootRole(): void
+    {
+        // The child is listed first, so the parent carries an in-degree when the queue is
+        // seeded: the seeding loop must skip it and keep looking for roots.
+        $repo = $this->createRoleRepository($this->createAdapter([
+            [
+                ['id' => 1, 'roleId' => 'Manager', 'parentId' => '["Admin"]'],
+                ['id' => 2, 'roleId' => 'Admin', 'parentId' => null],
+            ],
+        ]));
+
+        $roles = $repo->fetchAclRoleRegistry()->getRoles();
+
+        self::assertArrayHasKey('Admin', $roles);
+        self::assertArrayHasKey('Manager', $roles);
+    }
+
+    #[Test]
     public function fetchAllHydratesRoleEntities(): void
     {
         $repo = $this->createRoleRepository($this->createAdapter([
@@ -102,7 +142,11 @@ final class RoleRepositoryTest extends TestCase
         ]));
 
         self::assertSame(['Editor', 'Manager'], $repo->fetchDirectChildren('Admin'));
-        self::assertInstanceOf(Select::class, $this->preparedSqlObjects[0]);
+
+        $select = $this->preparedSqlObjects[0];
+        self::assertInstanceOf(Select::class, $select);
+        self::assertSame(['roleId'], $select->getRawState('columns'));
+        self::assertSame(['Admin'], $this->whereValues(0));
     }
 
     #[Test]
@@ -119,9 +163,21 @@ final class RoleRepositoryTest extends TestCase
 
         $repo->removeFromParents('Editor');
 
-        self::assertInstanceOf(Select::class, $this->preparedSqlObjects[0]);
-        self::assertInstanceOf(Update::class, $this->preparedSqlObjects[1]);
-        self::assertInstanceOf(Update::class, $this->preparedSqlObjects[2]);
+        $select = $this->preparedSqlObjects[0];
+        self::assertInstanceOf(Select::class, $select);
+        self::assertSame(['id', 'parentId'], $select->getRawState('columns'));
+        self::assertSame(['Editor'], $this->whereValues(0));
+
+        $first = $this->preparedSqlObjects[1];
+        self::assertInstanceOf(Update::class, $first);
+        // Only the removed role is dropped from the parent list.
+        self::assertSame(['parentId' => '["Admin"]'], $first->getRawState('set'));
+        self::assertSame(['id', 1], $this->whereValues(1));
+
+        $second = $this->preparedSqlObjects[2];
+        self::assertInstanceOf(Update::class, $second);
+        self::assertSame(['parentId' => '[]'], $second->getRawState('set'));
+        self::assertSame(['id', 2], $this->whereValues(2));
     }
 
     #[Test]
@@ -133,8 +189,27 @@ final class RoleRepositoryTest extends TestCase
         ]));
 
         self::assertSame(7, $repo->save('Editor', ['Admin']));
-        self::assertInstanceOf(Select::class, $this->preparedSqlObjects[0]);
-        self::assertInstanceOf(Insert::class, $this->preparedSqlObjects[1]);
+
+        $select = $this->preparedSqlObjects[0];
+        self::assertInstanceOf(Select::class, $select);
+        self::assertSame(['id'], $select->getRawState('columns'));
+        self::assertSame(1, $select->getRawState('limit'));
+        self::assertSame(['roleId', 'Editor'], $this->whereValues(0));
+
+        $insert = $this->preparedSqlObjects[1];
+        self::assertInstanceOf(Insert::class, $insert);
+        self::assertSame(['roleId', 'parentId'], $insert->getRawState('columns'));
+    }
+
+    #[Test]
+    public function saveReportsFailureWhenTheUpdateChangesNothing(): void
+    {
+        $repo = $this->createRoleRepository($this->createAdapter([
+            [['id' => 42]],
+            [],
+        ], affectedRows: [0, 0]));
+
+        self::assertFalse($repo->save('Admin', ['Editor']));
     }
 
     #[Test]
@@ -146,7 +221,33 @@ final class RoleRepositoryTest extends TestCase
         ]));
 
         self::assertSame(42, $repo->save('Admin', ['Editor']));
-        self::assertInstanceOf(Select::class, $this->preparedSqlObjects[0]);
-        self::assertInstanceOf(Update::class, $this->preparedSqlObjects[1]);
+
+        $select = $this->preparedSqlObjects[0];
+        self::assertInstanceOf(Select::class, $select);
+        self::assertSame(['id'], $select->getRawState('columns'));
+        self::assertSame(1, $select->getRawState('limit'));
+        self::assertSame(['roleId', 'Admin'], $this->whereValues(0));
+
+        $update = $this->preparedSqlObjects[1];
+        self::assertInstanceOf(Update::class, $update);
+        self::assertSame(['parentId' => '["Editor"]'], $update->getRawState('set'));
+        self::assertSame(['roleId', 'Admin'], $this->whereValues(1));
+    }
+
+    private function whereValues(int $index): array
+    {
+        $values = [];
+        $data   = $this->preparedSqlObjects[$index]->getRawState('where')->getExpressionData();
+
+        foreach ($data['values'] ?? [] as $argument) {
+            $values[] = $argument->getValue();
+        }
+
+        foreach ($data['predicates'] ?? [] as $predicate) {
+            $values[] = $predicate['left']['identifier'] ?? null;
+            $values[] = $predicate['right']['value'] ?? null;
+        }
+
+        return $values;
     }
 }

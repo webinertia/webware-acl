@@ -9,6 +9,8 @@ use Laminas\Permissions\Acl\Resource\ResourceInterface;
 use Laminas\ServiceManager\ServiceManager;
 use Mezzio\Router\Route;
 use Mezzio\Router\RouteCollectorInterface;
+use PhpDb\Sql\Insert;
+use PhpDb\Sql\Update;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -21,7 +23,9 @@ use Webware\Acl\Exception\RuntimeException;
 use Webware\Core\UserInterface;
 use WebwareTest\Acl\Support\PhpDbAdapterMockTrait;
 
+use function array_filter;
 use function array_map;
+use function array_values;
 use function json_encode;
 
 #[CoversClass(Acl::class)]
@@ -35,6 +39,43 @@ final class AclTest extends TestCase
         $acl = $this->createAcl([]);
         $this->expectException(RuntimeException::class);
         $acl->addResource('dashboard');
+    }
+
+    #[Test]
+    public function addRolePersistsANullParentListWhenNoParentsAreGiven(): void
+    {
+        $acl = $this->createAcl([
+            [$this->roleRow(1, 'Admin', null)],
+            [['id' => 9, 'roleId' => 'Editor', 'parentId' => null]],
+            [],
+        ]);
+
+        $acl->addRole('Editor', null, true);
+
+        self::assertSame(['parentId' => 'null'], $this->writtenParentIds());
+    }
+
+    #[Test]
+    public function addRolePersistsEveryParentIdAsJson(): void
+    {
+        $acl = $this->createAcl([
+            [$this->roleRow(1, 'Admin', null), $this->roleRow(2, 'Manager', '["Admin"]')],
+            [['id' => 9, 'roleId' => 'Editor', 'parentId' => null]],
+            [],
+        ]);
+
+        $acl->addRole(
+            'Editor',
+            [
+                'Admin',
+                new Role(
+                    roleId: 'Manager',
+                ),
+            ],
+            true,
+        );
+
+        self::assertSame(['parentId' => '["Admin","Manager"]'], $this->writtenParentIds());
     }
 
     #[Test]
@@ -103,6 +144,15 @@ final class AclTest extends TestCase
         $acl = $this->createAcl([[]]);
         $acl->addRole('Guest');
         self::assertSame(['Guest' => []], $acl->getRoles());
+
+        // Persisting is opt-in, so no write may reach the gateway.
+        self::assertSame(
+            [],
+            array_values(array_filter(
+                $this->preparedSqlObjects,
+                static fn(mixed $object): bool => $object instanceof Insert || $object instanceof Update,
+            )),
+        );
     }
 
     #[Test]
@@ -413,5 +463,22 @@ final class AclTest extends TestCase
             'assertions'       => null === $assertions ? null : json_encode($assertions),
             'parentResourceId' => $parentResourceId,
         ];
+    }
+
+    /**
+     * The parent list of the single write the persist path makes.
+     *
+     * @return array<string, string>
+     */
+    private function writtenParentIds(): array
+    {
+        $updates = array_values(array_filter(
+            $this->preparedSqlObjects,
+            static fn(mixed $object): bool => $object instanceof Update,
+        ));
+
+        self::assertCount(1, $updates);
+
+        return $updates[0]->getRawState('set');
     }
 }
