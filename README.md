@@ -97,7 +97,7 @@ src/webware-acl/
 │   ├── Admin/
 │   │   ├── WriteResult.php        ← Success/Failure request attribute key enum
 │   │   ├── Middleware/            ← ProcessRole/Resource/Rule/RouteMapping/Assertion
-│   │   └── RequestHandler/       ← AclOverview/RoleList/ResourceList/RuleManager/RouteMapManager
+│   │   └── Handler/             ← AclOverview/RoleList/ResourceList/RuleManager/RouteMapManager
 │   ├── Authentication/
 │   │   └── DefaultUserFactory.php ← Assigns base role to unauthenticated users
 │   ├── Cache/

@@ -11,7 +11,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use RuntimeException;
-use Webware\Acl\Http\RequestHandler\ForbiddenHandlerInterface;
+use Webware\Acl\Http\Handler\ForbiddenHandlerInterface;
 use Webware\Acl\Http\RouteResourceFactoryInterface;
 use Webware\Core\AclInterface;
 use Webware\Core\UserInterface;

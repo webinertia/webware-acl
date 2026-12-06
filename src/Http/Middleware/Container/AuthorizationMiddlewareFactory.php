@@ -8,8 +8,8 @@ use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
 use Psr\Container\NotFoundExceptionInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use Webware\Acl\Http\Handler\ForbiddenHandlerInterface;
 use Webware\Acl\Http\Middleware\AuthorizationMiddleware;
-use Webware\Acl\Http\RequestHandler\ForbiddenHandlerInterface;
 use Webware\Acl\Http\RouteResourceFactoryInterface;
 
 final class AuthorizationMiddlewareFactory
