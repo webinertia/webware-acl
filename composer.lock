@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3667432d42d5bc3b122026704c1c6c63",
+    "content-hash": "2ecabb73be39d7e5864c6a2163916025",
     "packages": [
         {
             "name": "brick/math",
@@ -4172,16 +4172,16 @@
         },
         {
             "name": "webware/webware-tools",
-            "version": "2.0.0",
+            "version": "1.1.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webinertia/webware-tools.git",
-                "reference": "0edd81439196b786cdd2b78ead19e13c0dc832f2"
+                "reference": "a48a06227d27cf3336d351325d7a5f2245259985"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webinertia/webware-tools/zipball/0edd81439196b786cdd2b78ead19e13c0dc832f2",
-                "reference": "0edd81439196b786cdd2b78ead19e13c0dc832f2",
+                "url": "https://api.github.com/repos/webinertia/webware-tools/zipball/a48a06227d27cf3336d351325d7a5f2245259985",
+                "reference": "a48a06227d27cf3336d351325d7a5f2245259985",
                 "shasum": ""
             },
             "require": {
@@ -4210,10 +4210,10 @@
             ],
             "support": {
                 "issues": "https://github.com/webinertia/webware-tools/issues",
-                "source": "https://github.com/webinertia/webware-tools/tree/2.0.0"
+                "source": "https://github.com/webinertia/webware-tools/tree/1.1.8"
             },
-            "time": "2026-12-06T18:42:13+00:00",
-            "published-time": "2026-12-06T18:46:10+00:00"
+            "time": "2026-12-06T02:48:26+00:00",
+            "published-time": "2026-12-06T02:48:42+00:00"
         }
     ],
     "packages-dev": [
