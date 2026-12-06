@@ -150,7 +150,7 @@ directly instead of reading from the `RouteResult` attribute.
 
 ## ForbiddenHandlerInterface
 
-`Webware\Acl\Http\RequestHandlers\ForbiddenHandlerInterface` is a marker
+`Webware\Acl\Http\Handler\ForbiddenHandlerInterface` is a marker
 interface. The default implementation is `ForbiddenHandler`, which implements
 both `ForbiddenHandlerInterface` and `Psr\Http\Server\RequestHandlerInterface`:  
 
@@ -164,7 +164,7 @@ the host application's DI config:
 
 ```php
 // config/autoload/acl.local.php
-use Webware\Acl\Http\RequestHandlers\ForbiddenHandlerInterface;
+use Webware\Acl\Http\Handler\ForbiddenHandlerInterface;
 
 return [
     'dependencies' => [

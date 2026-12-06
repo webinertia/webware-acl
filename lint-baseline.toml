@@ -139,7 +139,7 @@ message = "Use of the `isset` construct."
 count = 3
 
 [[issues]]
-file = "src/Http/RequestHandler/Container/ForbiddenHandlerFactory.php"
+file = "src/Http/Handler/Container/ForbiddenHandlerFactory.php"
 code = "no-shorthand-ternary"
 message = "Use of the shorthand ternary operator."
 count = 1

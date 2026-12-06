@@ -9,9 +9,9 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use Webware\Acl\Http\Handler\ForbiddenHandlerInterface;
 use Webware\Acl\Http\Middleware\AuthorizationMiddleware;
 use Webware\Acl\Http\Middleware\Container\AuthorizationMiddlewareFactory;
-use Webware\Acl\Http\RequestHandler\ForbiddenHandlerInterface;
 use Webware\Acl\Http\RouteResourceFactoryInterface;
 
 #[CoversClass(AuthorizationMiddlewareFactory::class)]

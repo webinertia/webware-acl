@@ -259,6 +259,30 @@ message = 'Possible argument type mismatch for argument #3 of `Exception::__cons
 count = 1
 
 [[issues]]
+file = "src/Http/Admin/Handler/AclOverviewHandler.php"
+code = "possibly-invalid-argument"
+message = 'Possible argument type mismatch for argument #2 of `Mezzio\Template\TemplateRendererInterface::render`: expected `array<non-empty-string, mixed>|object`, but possibly received `array<string, mixed>`.'
+count = 1
+
+[[issues]]
+file = "src/Http/Admin/Handler/Container/ResourceListHandlerFactory.php"
+code = "mixed-argument"
+message = 'Invalid argument type for argument #1 of `Webware\Acl\Http\Admin\Handler\ResourceListHandler::__construct`: expected `array<string, mixed>`, but found `nonnull`.'
+count = 1
+
+[[issues]]
+file = "src/Http/Admin/Handler/ResourceListHandler.php"
+code = "possibly-false-argument"
+message = 'Argument #2 of method `Laminas\Diactoros\MessageTrait::withHeader` is possibly `false`, but parameter type `array<array-key, string>|string` does not accept it.'
+count = 1
+
+[[issues]]
+file = "src/Http/Admin/Handler/RoleListHandler.php"
+code = "possibly-false-argument"
+message = 'Argument #2 of method `Laminas\Diactoros\MessageTrait::withHeader` is possibly `false`, but parameter type `array<array-key, string>|string` does not accept it.'
+count = 1
+
+[[issues]]
 file = "src/Http/Admin/Middleware/OverviewMiddleware.php"
 code = "possibly-null-iterator"
 message = "Expression being iterated (type `array<array-key, string>|null`) might be `null` at runtime."
@@ -283,43 +307,19 @@ message = "Redundant null coalesce: left-hand side can never be `null` or undefi
 count = 1
 
 [[issues]]
-file = "src/Http/Admin/RequestHandler/AclOverviewHandler.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #2 of `Mezzio\Template\TemplateRendererInterface::render`: expected `array<non-empty-string, mixed>|object`, but possibly received `array<string, mixed>`.'
-count = 1
-
-[[issues]]
-file = "src/Http/Admin/RequestHandler/Container/ResourceListHandlerFactory.php"
+file = "src/Http/Handler/Container/ForbiddenHandlerFactory.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Webware\Acl\Http\Admin\RequestHandler\ResourceListHandler::__construct`: expected `array<string, mixed>`, but found `nonnull`.'
+message = 'Invalid argument type for argument #2 of `Webware\Acl\Http\Handler\ForbiddenHandler::__construct`: expected `null|string`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "src/Http/Admin/RequestHandler/ResourceListHandler.php"
-code = "possibly-false-argument"
-message = 'Argument #2 of method `Laminas\Diactoros\MessageTrait::withHeader` is possibly `false`, but parameter type `array<array-key, string>|string` does not accept it.'
-count = 1
-
-[[issues]]
-file = "src/Http/Admin/RequestHandler/RoleListHandler.php"
-code = "possibly-false-argument"
-message = 'Argument #2 of method `Laminas\Diactoros\MessageTrait::withHeader` is possibly `false`, but parameter type `array<array-key, string>|string` does not accept it.'
-count = 1
-
-[[issues]]
-file = "src/Http/RequestHandler/Container/ForbiddenHandlerFactory.php"
+file = "src/Http/Handler/Container/ForbiddenHandlerFactory.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #2 of `Webware\Acl\Http\RequestHandler\ForbiddenHandler::__construct`: expected `null|string`, but found `mixed`.'
+message = 'Invalid argument type for argument #3 of `Webware\Acl\Http\Handler\ForbiddenHandler::__construct`: expected `null|string`, but found `nonnull`.'
 count = 1
 
 [[issues]]
-file = "src/Http/RequestHandler/Container/ForbiddenHandlerFactory.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #3 of `Webware\Acl\Http\RequestHandler\ForbiddenHandler::__construct`: expected `null|string`, but found `nonnull`.'
-count = 1
-
-[[issues]]
-file = "src/Http/RequestHandler/ForbiddenHandler.php"
+file = "src/Http/Handler/ForbiddenHandler.php"
 code = "unused-property"
 message = "Property `$forbiddenTemplate` is never used."
 count = 1
