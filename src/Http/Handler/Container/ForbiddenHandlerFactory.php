@@ -48,7 +48,7 @@ final class ForbiddenHandlerFactory
         return new ForbiddenHandler(
             loginPath        : (string) ($user['login_path'] ?? '/login'),
             forbiddenRedirect: ($acl['forbidden_redirect'] ?? '/') === '' ? null : $acl['forbidden_redirect'] ?? '/',
-            forbiddenTemplate: $acl['forbidden_template'] ?? null ?: null,
+            forbiddenTemplate: (string) ($acl['forbidden_template'] ?? '') ?: null,
         );
     }
 }
